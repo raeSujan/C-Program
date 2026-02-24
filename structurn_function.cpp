@@ -6,27 +6,34 @@ struct emp
 	int id;
 	int sal;
 };
-void cmp (struct emp[]);
+void cmp (struct emp x[]);
 int N=0,i=0,j=0;
 int main()
 {
-	printf("how many number are you adding?\n",i);
+	printf("How many number are you adding?: ",i);
 	scanf("%d",&N);	
 	struct emp a[N];
 	for (i=0;i<N;i++)
 	{
 		fflush(stdin);
-		printf("enter name[%d]\n",i);
+		printf("\nEnter name [%d]: ",i+1);
 		gets(a[i].name);
-		printf("enter id[%d] and salary[%d]\n",i,i);
-		scanf("%d %d",&a[i].id,&a[i].sal);
+		fflush(stdin);
+		
+		printf("Enter id [%d]: ",i+1);
+		scanf("%d",&a[i].id);
+		fflush(stdin);
+		
+		printf("Enter salary [%d]: ", i+1);
+		scanf("%d", &a[i].sal);
+		fflush(stdin);
 	}
 	cmp(a);
 	return 0;
 }
 void cmp (struct emp x[])
 {
-	struct emp temp[N];
+	struct emp temp;
 	for (i=0;i<N;i++)
 	{
 		for (j=i+1;j<N;j++)
@@ -38,10 +45,10 @@ void cmp (struct emp x[])
 			x[j]=temp;
 		}
 	}
+}
 	for (i=0;i<N;i++)
 	{
-		printf("name[%d]:%s\n",i,x[i].name);
-		printf("enter id[%d]:%d and salary[%d]:%d\n",i,x[i].id,i,x[i].sal);
-	}
+		printf("\n\nName[%d]: %s \nID[%d]:%d \nS[%d]:%d",i+1,x[i].name,i+1,x[i].id,i+1,x[i].sal);
+	
 	}
 }
